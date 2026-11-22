@@ -9,18 +9,20 @@
 
 #include <thread>
 #include <chrono>
+#include <utility>
+
+
+// Applicatio Public Functions
 
 namespace SeraphimEngine::Windows
 {
-	Application::Application(SeraphimEngine::Object& player, SeraphimEngine::Object& testObject)
-		: m_Window(L"MazeGame", 1280, 720), 
+	Application::Application()
+		: m_Window(L"MazeGame", 1280, 720),
 		m_Renderer(m_Window.GetHandle()),
 		m_Camera(SeraphimEngine::Camera2D()),
 		m_Running(true),
 		m_Paused(false),
-		m_Minimized(false),
-		m_Player(player),
-		m_Object(testObject)
+		m_Minimized(false)
 	{
 		Logging::Init();
 		Seraphim_Log_CORE_INFO("Logging Initialized Subsystem Successfully.");
@@ -31,7 +33,8 @@ namespace SeraphimEngine::Windows
 	}
 
 	Application::~Application()
-	{}
+	{
+	}
 
 	void Application::Run()
 	{
@@ -47,7 +50,9 @@ namespace SeraphimEngine::Windows
 			previousFrame = frameStart; // Advance even while paused/minimized.
 
 			if (!m_Window.ProcessMessages() || !m_Running)
-			{ break; }
+			{
+				break;
+			}
 
 
 			if (!m_Paused && !m_Minimized)
@@ -63,6 +68,28 @@ namespace SeraphimEngine::Windows
 				std::this_thread::sleep_for(targetFrameTime - workTime);
 		}
 	}
+
+	void Application::PushLayer(std::unique_ptr<SeraphimEngine::Layer> layer)
+	{ m_LayerStack.PushLayer(std::move(layer)); }
+
+	//void Application::PopLayer(SeraphimEngine::Layer* layer)
+	//{ m_LayerStack.PopLayer(layer); }
+
+	void Application::PushOverlay(std::unique_ptr<SeraphimEngine::Layer> overlay)
+	{ m_LayerStack.PushOverlay(std::move(overlay)); }
+
+	//void Application::PopOverlay(SeraphimEngine::Layer* overlay)
+	//{ m_LayerStack.PopOverlay(std::move(overlay)); }
+
+}
+
+
+
+// Applicatio Private Functions
+
+namespace SeraphimEngine::Windows
+{
+
 
 	void Application::OnEvent(SeraphimEngine::Events::Event& event)
 	{
@@ -101,102 +128,37 @@ namespace SeraphimEngine::Windows
 				return true;
 			});
 
-		dispatcher.Dispatch<SeraphimEngine::Events::Keyboard::KeyPressed>(
-			[this](SeraphimEngine::Events::Keyboard::KeyPressed& keyPressed)
-			{
-				Seraphim_Log_CORE_INFO(
-					"{} - keycode: {}",
-					keyPressed.GetName(),
-					keyPressed.GetKeycode());
+		for (auto& layer : m_LayerStack)
+		{
+			layer->OnEvent(event);
 
-				switch (keyPressed.GetKeycode())
-				{
-					// Up arrow
-					case 38: 
-					{ m_Inputs.Up    = true; break; }
-					// Down arrow
-					case 40: 
-					{ m_Inputs.Down  = true; break; }
-					// Left arrow
-					case 37: 
-					{ m_Inputs.Left  = true; break; }
-					// Right arrow
-					case 39: 
-					{ m_Inputs.Right = true; break; }
+			if(event.Handled)
+			{ break; }
 
-				}
-
-				return false;
-			});
-
-		dispatcher.Dispatch<SeraphimEngine::Events::Keyboard::KeyReleased>(
-			[this](SeraphimEngine::Events::Keyboard::KeyReleased& keyReleased)
-			{
-				Seraphim_Log_CORE_INFO(
-					"{} - keycode: {}",
-					keyReleased.GetName(),
-					keyReleased.GetKeycode());
-
-
-				switch (keyReleased.GetKeycode())
-				{
-					// Up arrow
-					case 38:
-					{ m_Inputs.Up    = false; break; }
-					// Down arrow
-					case 40:
-					{ m_Inputs.Down  = false; break; }
-					// Left arrow
-					case 37:
-					{ m_Inputs.Left  = false; break; }
-					// Right arrow
-					case 39:
-					{ m_Inputs.Right = false; break; }
-				}
-				
-				return false;
-			});
+		}
 
 	}
 
 	void Application::UpdateGameState(const float deltaTime)
 	{
-		m_Player.Update(deltaTime);
-		m_Object.Update(deltaTime);
-
-		//// //// temerary movement logic for player object
-		if (m_Inputs.Up)
+		for (auto& layer : m_LayerStack)
 		{
-			const auto playerRect = m_Player.GetRect();
-			m_Player.SetPosition(playerRect.x, playerRect.y - 100.0f * deltaTime);
+			layer->OnUpdate(deltaTime);
 		}
-		if (m_Inputs.Down)
-		{
-			const auto playerRect = m_Player.GetRect();
-			m_Player.SetPosition(playerRect.x, playerRect.y + 100.0f * deltaTime);
-		}
-		if (m_Inputs.Left)
-		{
-			const auto playerRect = m_Player.GetRect();
-			m_Player.SetPosition(playerRect.x - 100.0f * deltaTime, playerRect.y);
-		}
-		if (m_Inputs.Right)
-		{
-			const auto playerRect = m_Player.GetRect();
-			m_Player.SetPosition(playerRect.x + 100.0f * deltaTime, playerRect.y);
-		}
-
-		//// ////
+	
 	}
 
 	void Application::Render()
 	{
 		m_Renderer.BeginFrame({ 0.1f, 0.1f, 0.1f, 1.0f }, m_Camera);
-		//m_Renderer.DrawRect({ 100.0f, 100.0f, 200.0f, 150.0f }, { 1.0f, 0.0f, 0.0f, 1.0f });
-		//m_Renderer.DrawRect({ 400.0f, 200.0f, 50.0f, 50.0f }, { 0.0f, 1.0f, 1.0f, 1.0f });
-		m_Renderer.DrawObject(m_Object);
-		m_Renderer.DrawObject(m_Player);
+		
+		for (auto& layer : m_LayerStack)
+		{
+			layer->OnRender(m_Renderer);
+		}
+		
 		m_Renderer.EndFrame();
 	}
+
 
 }

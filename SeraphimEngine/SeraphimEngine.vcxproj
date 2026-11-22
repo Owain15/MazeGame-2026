@@ -33,6 +33,8 @@
     <ClCompile Include="core\events.cpp" />
     <ClCompile Include="core\events_dispatcher.cpp" />
     <ClCompile Include="core\events_window.cpp" />
+    <ClCompile Include="core\layer.cpp" />
+    <ClCompile Include="core\layerStack.cpp" />
     <ClCompile Include="core\logging.cpp" />
     <ClCompile Include="core\object.cpp" />
     <ClCompile Include="core\window.cpp">
@@ -50,9 +52,12 @@
     <ClInclude Include="core\application.h" />
     <ClInclude Include="core\events.h" />
     <ClInclude Include="core\events_dispatcher.h" />
+    <ClInclude Include="core\events_input.h" />
     <ClInclude Include="core\events_keybord.h" />
     <ClInclude Include="core\events_types.h" />
     <ClInclude Include="core\events_window.h" />
+    <ClInclude Include="core\layer.h" />
+    <ClInclude Include="core\layerStack.h" />
     <ClInclude Include="core\logging.h" />
     <ClInclude Include="core\object.h" />
     <ClInclude Include="core\renderer.h" />

@@ -4,6 +4,11 @@
 
 #include "core/object.h"
 
+#include "core/layer.h"
+#include "core/layerStack.h"
+
+#include <memory>
+
 //#include "logging.h"
 //#include "core/events_dispatcher.h"
 //#include "core/events_window.h"
@@ -14,10 +19,16 @@ namespace SeraphimEngine::Windows
 	{
 		public:
 			
-			Application( SeraphimEngine::Object& player, SeraphimEngine::Object& testObject);
+			Application();
 			~Application();
 		
 			void Run();
+
+			void PushLayer(std::unique_ptr<SeraphimEngine::Layer> layer);
+			//void PopLayer(SeraphimEngine::Layer* layer);
+		
+			void PushOverlay(std::unique_ptr<SeraphimEngine::Layer> overlay);
+			//void PopOverlay(SeraphimEngine::Layer* overlay);
 
 		private:
 
@@ -25,7 +36,9 @@ namespace SeraphimEngine::Windows
 
 			void UpdateGameState(const float deltaTime);
 			void Render();
-		
+
+
+
 		private:
 			
 			SeraphimEngine::Windows::Window m_Window;
@@ -33,20 +46,12 @@ namespace SeraphimEngine::Windows
 			SeraphimEngine::Windows::Renderer m_Renderer;
 			SeraphimEngine::Camera2D m_Camera;
 
+			SeraphimEngine::LayerStack m_LayerStack;
+
 			bool m_Running;
 			bool m_Paused;
 			bool m_Minimized;
 
-			SeraphimEngine::Object& m_Player;
-			SeraphimEngine::Object& m_Object;
-
-			struct Inputs
-			{
-				bool Up = false;
-				bool Down = false;
-				bool Left = false;
-				bool Right = false;
-
-			} m_Inputs;
+	
 	};
 }

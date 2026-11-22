@@ -11,6 +11,9 @@
     <ClCompile Include="src\player.cpp">
       <Filter>components\player</Filter>
     </ClCompile>
+    <ClCompile Include="src\game.cpp">
+      <Filter>layers</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <Filter Include="layers">
@@ -50,6 +53,9 @@
     </ClInclude>
     <ClInclude Include="src\player.h">
       <Filter>components\player</Filter>
+    </ClInclude>
+    <ClInclude Include="src\game.h">
+      <Filter>layers</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

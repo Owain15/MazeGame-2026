@@ -12,7 +12,9 @@ namespace SeraphimEngine::Events
 		//Keyboard Events
 		KeyPressed, KeyReleased,
 		//Mouse Events
-		MouseButtonPressed, MouseButtonReleased, MouseMoved, MouseScrolled
+		MouseButtonPressed, MouseButtonReleased, MouseMoved, MouseScrolled,
+		//Input Events
+		InputUp, InputDown, InputLeft, InputRight
 	};
 }
 
