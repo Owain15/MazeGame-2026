@@ -2,9 +2,6 @@
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
     <ClCompile Include="main.cpp" />
-    <ClCompile Include="src\testObject.cpp">
-      <Filter>components\objects\testObjects</Filter>
-    </ClCompile>
     <ClCompile Include="src\wall.cpp">
       <Filter>components\objects\wall</Filter>
     </ClCompile>
@@ -31,9 +28,6 @@
     <Filter Include="components\objects">
       <UniqueIdentifier>{1f47fc80-fcc4-4751-9130-0878a1f0091f}</UniqueIdentifier>
     </Filter>
-    <Filter Include="components\objects\testObjects">
-      <UniqueIdentifier>{1633a6e6-3f5d-4aa7-ad76-59a0ca4965d8}</UniqueIdentifier>
-    </Filter>
     <Filter Include="components\objects\wall">
       <UniqueIdentifier>{df3fd69b-d180-454f-aae2-4742d9dfb71e}</UniqueIdentifier>
     </Filter>
@@ -42,9 +36,6 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="src\testObject.h">
-      <Filter>components\objects\testObjects</Filter>
-    </ClInclude>
     <ClInclude Include="src\componentes.h">
       <Filter>components</Filter>
     </ClInclude>

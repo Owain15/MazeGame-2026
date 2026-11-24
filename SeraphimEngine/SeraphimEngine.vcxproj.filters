@@ -55,6 +55,12 @@
     <Filter Include="core\layers">
       <UniqueIdentifier>{6cd5bcc1-e0c0-44b5-8db2-d5844ffa68c0}</UniqueIdentifier>
     </Filter>
+    <Filter Include="core\physics">
+      <UniqueIdentifier>{5437a54e-db5d-4d67-97d9-afb74d547f00}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="core\physics\collider">
+      <UniqueIdentifier>{cc0fe5ec-7645-42f3-bca4-248c1e0fc851}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="core\window.cpp">
@@ -92,6 +98,9 @@
     </ClCompile>
     <ClCompile Include="core\layerStack.cpp">
       <Filter>core\layers</Filter>
+    </ClCompile>
+    <ClCompile Include="core\collider.cpp">
+      <Filter>core\physics\collider</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -145,6 +154,9 @@
     </ClInclude>
     <ClInclude Include="core\layerStack.h">
       <Filter>core\layers</Filter>
+    </ClInclude>
+    <ClInclude Include="core\collider.h">
+      <Filter>core\physics\collider</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

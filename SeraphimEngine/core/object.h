@@ -10,9 +10,7 @@ namespace SeraphimEngine
 		public :
 
 			Object();
-			Object(Rect rect, Color color, float velocityX);
-		
-			void Update(float deltaTime);
+			Object(Rect rect, Color color);
 
 			Rect GetRect() const { return m_Rect;  }
 			Color GetColor() const { return m_Color; }
@@ -21,9 +19,8 @@ namespace SeraphimEngine
 
 		protected:
 
-			Rect m_Rect;
-			Color m_Color;
-			float m_VelocityX;
+			Rect m_Rect{};
+			Color m_Color{};
 
 	};
 }

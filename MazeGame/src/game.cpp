@@ -10,60 +10,91 @@
 namespace MazeGame
 {
 	Game::Game()
+		: m_Player({ 400.0f, 300.0f, 50.0f, 50.0f },{ 0.0f, 1.0f, 0.0f, 1.0f })
 	{
-		m_Player =	MazeGame::Player(
-			{ 100.0f, 200.0f, 50.0f, 50.0f },
-			{ 0.0f, 1.0f, 0.0f, 1.0f },
-			0.0f);
-
-		m_Wall = MazeGame::Wall(
-			{ 300.0f, 400.0f, 400.0f, 5.0f },
-			{ 1.0f, .0f, 0.0f, 1.0f },
-			0.0f);
+		m_Maze.emplace_back(
+			SeraphimEngine::Rect{ 300.0f, 100.0f, 400.0f, 5.0f },
+			SeraphimEngine::Color{ 1.0f, 0.0f, 0.0f, 1.0f });
+		m_Maze.emplace_back(
+			SeraphimEngine::Rect{ 300.0f, 400.0f, 400.0f, 5.0f },
+			SeraphimEngine::Color{ 1.0f, 0.0f, 0.0f, 1.0f });
+		m_Maze.emplace_back(
+			SeraphimEngine::Rect{ 300.0f, 100.0f, 5.0f, 300.0f },
+			SeraphimEngine::Color{ 1.0f, 0.0f, 0.0f, 1.0f });
+		m_Maze.emplace_back(
+			SeraphimEngine::Rect{ 700.0f, 100.0f, 5.0f, 300.0f },
+			SeraphimEngine::Color{ 1.0f, 0.0f, 0.0f, 1.0f });
 	}
 
 	Game::~Game()
-	{
-	}
+	{}
 
 
 	void Game::OnUpdate(float deltaTime)
 	{
 		float moveUnit = 100;
+		auto nextPlayerBounds = m_Player.GetRect();
+
 
 		if (m_Inputs.Up)
 		{
-			const SeraphimEngine::Rect& player = m_Player.GetRect();
+			auto proposedPlayerBounds = nextPlayerBounds;
 			float move = moveUnit * deltaTime;
-			m_Player.SetPosition(player.x, player.y - move);
+			proposedPlayerBounds.y -= move;
+			if (Game::CanMoveTo(proposedPlayerBounds))
+			{
+				nextPlayerBounds.y -= move;
+			}
 		}
 
 		if (m_Inputs.Down)
 		{
-			const SeraphimEngine::Rect& player = m_Player.GetRect();
+			auto proposedPlayerBounds = nextPlayerBounds;
 			float move = moveUnit * deltaTime;
-			m_Player.SetPosition(player.x, player.y + move);
+			proposedPlayerBounds.y += move;
+			if (Game::CanMoveTo(proposedPlayerBounds))
+			{
+				nextPlayerBounds.y += move;
+			}
 		}
 
 		if (m_Inputs.Left)
 		{
-			const SeraphimEngine::Rect& player = m_Player.GetRect();
+			auto proposedPlayerBounds = nextPlayerBounds;
 			float move = moveUnit * deltaTime;
-			m_Player.SetPosition(player.x - move, player.y);
+			proposedPlayerBounds.x -= move;
+			if (Game::CanMoveTo(proposedPlayerBounds))
+			{
+				nextPlayerBounds.x -= move;
+			}
 		}
 
 		if (m_Inputs.Right)
 		{
-			const SeraphimEngine::Rect& player = m_Player.GetRect();
+			auto proposedPlayerBounds = nextPlayerBounds;
 			float move = moveUnit * deltaTime;
-			m_Player.SetPosition(player.x + move, player.y);
+			proposedPlayerBounds.x += move;
+			if (Game::CanMoveTo(proposedPlayerBounds))
+			{
+				nextPlayerBounds.x += move;
+			}
 		}
+
+
+
+		m_Player.SetPosition(nextPlayerBounds.x, nextPlayerBounds.y);
 	}
 
 	void Game::OnRender(SeraphimEngine::Renderer& renderer)
 	{
 		renderer.DrawObject(m_Player);
-		renderer.DrawObject(m_Wall);
+
+		// DrawMaze
+		for (auto& wall : m_Maze)
+		{
+			renderer.DrawObject(wall);
+		}
+		
 	}
 	
 	void Game::OnEvent(SeraphimEngine::Events::Event& event)
@@ -128,3 +159,26 @@ namespace MazeGame
 	}
 
 }
+
+namespace MazeGame
+{
+	bool Game::CanMoveTo(const SeraphimEngine::Rect& proposedBounds) const
+	{
+		const auto playerBounds = m_Player.GetCollisionBounds(proposedBounds);
+
+		for (const auto& wall : m_Maze)
+		{
+			if (SeraphimEngine::Collider::Intersects(playerBounds, wall.GetCollisionBounds()))
+			{
+				// collition detected, move is invalid
+				return false;
+			}
+				
+		}
+
+		// all walls tested move is valid 
+		return true;
+
+	}
+}
+
