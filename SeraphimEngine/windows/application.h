@@ -2,7 +2,7 @@
 #include "window.h"
 #include "renderer.h"
 
-#include "core/object.h"
+#include "core/object2D.h"
 
 #include "core/layer.h"
 #include "core/layerStack.h"

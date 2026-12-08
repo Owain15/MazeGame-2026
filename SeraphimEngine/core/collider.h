@@ -2,6 +2,9 @@
 #pragma once
 
 #include "renderer_structs.h" // Rect & Color
+#include "object2D.h"
+
+#include <vector>
 
 namespace SeraphimEngine
 {
@@ -9,16 +12,20 @@ namespace SeraphimEngine
 	{
 		public:
 
-			explicit Collider(Rect localBounds) : m_LocalBounds(localBounds)
-			{}
+			static bool Intersects(const SeraphimEngine::Vector2D& LineA_Point1, const SeraphimEngine::Vector2D& LineA_Point2,
+				                   const SeraphimEngine::Vector2D& LineB_Point1, const SeraphimEngine::Vector2D& LineB_Point2);
 
-			Rect GetWorldBounds(const Rect& ownerBounds) const;
+			static bool Intersects(const std::vector<SeraphimEngine::Vector2D>& ShapeA, const SeraphimEngine::Vector2D PositionA,
+				                   const std::vector<SeraphimEngine::Vector2D>& ShapeB, const SeraphimEngine::Vector2D PositionB);
 
-			static bool Intersects(const Rect& a, const Rect& b);
+			static bool Intersects(const SeraphimEngine::Object2D& objectA, const SeraphimEngine::Object2D& objectB);
+
+			static bool Intersects(const std::vector<SeraphimEngine::Vector2D>& ShapeA, const SeraphimEngine::Vector2D PositionA,
+				                   const SeraphimEngine::Object2D& objectB);
+
 
 		private:
 
-			Rect m_LocalBounds{};
 
 	};
 }

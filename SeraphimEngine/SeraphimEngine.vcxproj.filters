@@ -90,7 +90,7 @@
     <ClCompile Include="windows\renderer.cpp">
       <Filter>Windows\renderer</Filter>
     </ClCompile>
-    <ClCompile Include="core\object.cpp">
+    <ClCompile Include="core\object2D.cpp">
       <Filter>core\components\object</Filter>
     </ClCompile>
     <ClCompile Include="core\layer.cpp">
@@ -137,7 +137,7 @@
     <ClInclude Include="windows\renderer.h">
       <Filter>Windows\renderer</Filter>
     </ClInclude>
-    <ClInclude Include="core\object.h">
+    <ClInclude Include="core\object2D.h">
       <Filter>core\components\object</Filter>
     </ClInclude>
     <ClInclude Include="core\renderer_structs.h">

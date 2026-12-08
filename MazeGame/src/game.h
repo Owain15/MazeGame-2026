@@ -22,7 +22,9 @@ namespace MazeGame
   
         private:
 
-            bool CanMoveTo(const SeraphimEngine::Rect& proposedBounds) const;
+            std::vector<MazeGame::Wall> BuildMaze();
+
+            bool CanMoveTo(const SeraphimEngine::Object2D& object, const SeraphimEngine::Vector2D& moveVector) const;
 
         private:
 

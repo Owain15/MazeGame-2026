@@ -224,52 +224,111 @@ namespace SeraphimEngine::Windows
 		if(width > 0 && height > 0)
 		{ glViewport(0, 0, width, height); }
 		
-		glClearColor(clearColor.r, clearColor.g, clearColor.b, clearColor.a);
+		glClearColor(clearColor.red, clearColor.green, clearColor.blue, clearColor.alpha);
 		glClear(GL_COLOR_BUFFER_BIT);
 	}
 
-	void Renderer::DrawRect(Rect rect, Color color)
-	{
-		
-		EGLint width = 0, height = 0;
-		
-		eglQuerySurface(m_State->display, m_State->surface, EGL_WIDTH, &width);
-		eglQuerySurface(m_State->display, m_State->surface, EGL_HEIGHT, &height);
-		
-		if(width <= 0 || height <= 0)
-		{ return; }
+	//void Renderer::DrawRect(Rect2D rect, Color color)
+	//{
+	//	
+	//	EGLint width = 0, height = 0;
+	//	
+	//	eglQuerySurface(m_State->display, m_State->surface, EGL_WIDTH, &width);
+	//	eglQuerySurface(m_State->display, m_State->surface, EGL_HEIGHT, &height);
+	//	
+	//	if(width <= 0 || height <= 0)
+	//	{ return; }
 
-		const float x = (rect.x - m_Camera.x) * m_Camera.zoom;
-		const float y = (rect.y - m_Camera.y) * m_Camera.zoom;
-		const float rectWidth = rect.width * m_Camera.zoom;
-		const float rectHeight = rect.height * m_Camera.zoom;
+	//	const float x = (rect.position.x - m_Camera.x) * m_Camera.zoom;
+	//	const float y = (rect.position.y - m_Camera.y) * m_Camera.zoom;
+	//	const float rectWidth = rect.width * m_Camera.zoom;
+	//	const float rectHeight = rect.height * m_Camera.zoom;
 
-		const GLfloat left = 2.0f * x / width - 1.0f;
-		const GLfloat right = 2.0f * (x + rectWidth) / width - 1.0f;
-		const GLfloat top = 1.0f - 2.0f * y / height;
-		const GLfloat bottom = 1.0f - 2.0f * (y + rectHeight) / height;
+	//	const GLfloat left = 2.0f * x / width - 1.0f;
+	//	const GLfloat right = 2.0f * (x + rectWidth) / width - 1.0f;
+	//	const GLfloat top = 1.0f - 2.0f * y / height;
+	//	const GLfloat bottom = 1.0f - 2.0f * (y + rectHeight) / height;
 
-		const GLfloat vertices[] = {
-			left, top,    left, bottom, right, top,
-			right, top,   left, bottom, right, bottom
-		};
+	//	const GLfloat vertices[] = {
+	//		left, top,    left, bottom, right, top,
+	//		right, top,   left, bottom, right, bottom
+	//	};
 
-		glUseProgram(m_State->program);
-		glBindVertexArray(m_State->vao);
-		glBindBuffer(GL_ARRAY_BUFFER, m_State->vbo);
-		glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), vertices, GL_STREAM_DRAW);
+	//	glUseProgram(m_State->program);
+	//	glBindVertexArray(m_State->vao);
+	//	glBindBuffer(GL_ARRAY_BUFFER, m_State->vbo);
+	//	glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), vertices, GL_STREAM_DRAW);
 
-		const GLint colorLocation = glGetUniformLocation(m_State->program, "uColor");
-		glUniform4f(colorLocation, color.r, color.g, color.b, color.a);
+	//	const GLint colorLocation = glGetUniformLocation(m_State->program, "uColor");
+	//	glUniform4f(colorLocation, color.red, color.green, color.blue, color.alpha);
 
-		glDrawArrays(GL_TRIANGLES, 0, 6);
-		glBindVertexArray(0);
+	//	glDrawArrays(GL_TRIANGLES, 0, 6);
+	//	glBindVertexArray(0);
 
-	}
+	//}
 
 	void Renderer::EndFrame()
 	{
 		eglSwapBuffers(m_State->display, m_State->surface);
+	}
+
+
+	void Renderer::DrawObject2D(const SeraphimEngine::Object2D & object)
+	{
+		EGLint width = 0;
+		EGLint height = 0;
+		if (eglQuerySurface(m_State->display, m_State->surface, EGL_WIDTH, &width) != EGL_TRUE ||
+			eglQuerySurface(m_State->display, m_State->surface, EGL_HEIGHT, &height) != EGL_TRUE ||
+			width <= 0 || height <= 0)
+		{
+			return; // A minimized or unavailable surface has nothing to draw.
+		}
+
+		const auto& triangles = object.GetTrisMesh();
+		if (triangles.empty())
+			return;
+
+		std::vector<GLfloat> vertices;
+		vertices.reserve(triangles.size() * 6);
+
+		const auto position = object.GetPosition();
+
+		const auto appendVertex = [&](const SeraphimEngine::Vector2D& local)
+			{
+				const float x = (position.x + local.x - m_Camera.x) * m_Camera.zoom;
+				const float y = (position.y + local.y - m_Camera.y) * m_Camera.zoom;
+
+				// Assumes world coordinates are pixels with origin at the top-left.
+				vertices.push_back(2.0f * x / width - 1.0f);
+				vertices.push_back(1.0f - 2.0f * y / height);
+			};
+
+		for (const auto& triangle : triangles)
+		{
+			appendVertex(object.GetVertex(triangle.PointA));
+			appendVertex(object.GetVertex(triangle.PointB));
+			appendVertex(object.GetVertex(triangle.PointC));
+		}
+
+		glUseProgram(m_State->program);
+		glBindVertexArray(m_State->vao);
+		glBindBuffer(GL_ARRAY_BUFFER, m_State->vbo);
+		glBufferData(GL_ARRAY_BUFFER,
+			static_cast<GLsizeiptr>(vertices.size() * sizeof(GLfloat)),
+			vertices.data(),
+			GL_STREAM_DRAW);
+
+		const GLint colorLocation = glGetUniformLocation(m_State->program, "uColor");
+		glUniform4f(colorLocation,
+			object.GetColor().red,
+			object.GetColor().green,
+			object.GetColor().blue,
+			object.GetColor().alpha);
+
+		glDrawArrays(GL_TRIANGLES, 0, static_cast<GLsizei>(vertices.size() / 2));
+		glBindVertexArray(0);
+
+
 	}
 
 }

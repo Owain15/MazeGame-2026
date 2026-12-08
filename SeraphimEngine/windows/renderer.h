@@ -24,8 +24,9 @@ namespace SeraphimEngine::Windows
 			void BeginFrame(Color clearColor, const Camera2D& camera) override;
 			void EndFrame() override;
 
-			void DrawRect(Rect rect, Color color) override;
+			//void DrawRect(Rect2D rect, Color color) override;
 
+			void DrawObject2D(const SeraphimEngine::Object2D& object) override;
 			
 		private:
 		

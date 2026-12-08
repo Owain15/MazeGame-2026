@@ -37,7 +37,7 @@
     <ClCompile Include="core\layer.cpp" />
     <ClCompile Include="core\layerStack.cpp" />
     <ClCompile Include="core\logging.cpp" />
-    <ClCompile Include="core\object.cpp" />
+    <ClCompile Include="core\object2D.cpp" />
     <ClCompile Include="core\window.cpp">
       <ObjectFileName>$(IntDir)core_window.obj</ObjectFileName>
     </ClCompile>
@@ -61,7 +61,7 @@
     <ClInclude Include="core\layer.h" />
     <ClInclude Include="core\layerStack.h" />
     <ClInclude Include="core\logging.h" />
-    <ClInclude Include="core\object.h" />
+    <ClInclude Include="core\object2D.h" />
     <ClInclude Include="core\renderer.h" />
     <ClInclude Include="core\renderer_structs.h" />
     <ClInclude Include="core\window.h" />
