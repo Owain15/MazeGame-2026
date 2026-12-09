@@ -16,13 +16,13 @@ namespace MazeGame
 			
 			~Player() = default;
 
-			SeraphimEngine::Rect2D GetRect() const;
-
+			SeraphimEngine::Vector2D& GetVelocity(); 
 
 		private:
 
-			float m_width;
-			float m_height;
+			SeraphimEngine::Vector2D m_volocity;
+			float m_maxVelocity;
+
 
 			SeraphimEngine::Collider m_Collider;
 

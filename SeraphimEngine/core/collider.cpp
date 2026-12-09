@@ -48,21 +48,20 @@ namespace SeraphimEngine
 
 	}
 
-	bool Collider::Intersects(const std::vector<SeraphimEngine::Vector2D>& ShapeA, const SeraphimEngine::Vector2D PositionA,
-		const std::vector<SeraphimEngine::Vector2D>& ShapeB, const SeraphimEngine::Vector2D PositionB)
+	bool Collider::Intersects(const std::vector<SeraphimEngine::Vector2D>& ShapeA, const std::vector<SeraphimEngine::Vector2D>& ShapeB)
 	{
 		if (ShapeA.size() < 2 || ShapeB.size() < 2)
 		{ return false; }
 
 		for(size_t indexA = 0; indexA < ShapeA.size(); indexA++)
 		{ 
-			const auto lineA_Point1 = (PositionA + ShapeA[ indexA ]);
-			const auto lineA_Point2 = (PositionA + ShapeA[(indexA + 1) % ShapeA.size()]);
+			const auto lineA_Point1 = (ShapeA[ indexA ]);
+			const auto lineA_Point2 = (ShapeA[(indexA + 1) % ShapeA.size()]);
 
 			for (size_t indexB = 0; indexB < ShapeB.size(); indexB++)
 			{
-				const auto lineB_Point1 = (PositionB + ShapeB[ indexB ]);
-				const auto lineB_Point2 = (PositionB + ShapeB[(indexB + 1) % ShapeB.size()]);
+				const auto lineB_Point1 = (ShapeB[ indexB ]);
+				const auto lineB_Point2 = (ShapeB[(indexB + 1) % ShapeB.size()]);
 
 				if (Intersects(lineA_Point1, lineA_Point2, lineB_Point1, lineB_Point2))
 				{ return true; }
@@ -74,17 +73,9 @@ namespace SeraphimEngine
 	}
 
 	bool Collider::Intersects(const SeraphimEngine::Object2D& objectA, const SeraphimEngine::Object2D& objectB)
-	{
-		return Intersects(objectA.GetVertices(), objectA.GetPosition(),
-		                  objectB.GetVertices(), objectB.GetPosition());
-	}
+	{ return Intersects(objectA.GetVerticesGlobal(), objectB.GetVerticesGlobal()); }
 
-	bool Collider::Intersects(const std::vector<SeraphimEngine::Vector2D>& ShapeA, const SeraphimEngine::Vector2D PositionA,
-		                      const SeraphimEngine::Object2D& objectB)
-	{
-		return Intersects(ShapeA, PositionA,
-			              objectB.GetVertices(), objectB.GetPosition());
-	}
+
 
 
 }

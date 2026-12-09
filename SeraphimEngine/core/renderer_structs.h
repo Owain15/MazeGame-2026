@@ -30,6 +30,9 @@ namespace SeraphimEngine
 		Vector2D operator + (const Vector2D& other) const
 		{ return { x + other.x, y + other.y }; }
 
+		Vector2D& operator += (const Vector2D& other) 
+		{ x += other.x; y += other.y; return *this; }
+
 	};
 
 	struct Camera2D

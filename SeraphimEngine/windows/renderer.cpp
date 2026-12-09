@@ -273,10 +273,11 @@ namespace SeraphimEngine::Windows
 	}
 
 
-	void Renderer::DrawObject2D(const SeraphimEngine::Object2D & object)
+	void Renderer::DrawObject2D(const SeraphimEngine::Object2D& object)
 	{
 		EGLint width = 0;
 		EGLint height = 0;
+		
 		if (eglQuerySurface(m_State->display, m_State->surface, EGL_WIDTH, &width) != EGL_TRUE ||
 			eglQuerySurface(m_State->display, m_State->surface, EGL_HEIGHT, &height) != EGL_TRUE ||
 			width <= 0 || height <= 0)
@@ -291,12 +292,12 @@ namespace SeraphimEngine::Windows
 		std::vector<GLfloat> vertices;
 		vertices.reserve(triangles.size() * 6);
 
-		const auto position = object.GetPosition();
+		const auto globalVertices = object.GetVerticesGlobal();
 
-		const auto appendVertex = [&](const SeraphimEngine::Vector2D& local)
+		const auto appendVertex = [&](const SeraphimEngine::Vector2D& world)
 			{
-				const float x = (position.x + local.x - m_Camera.x) * m_Camera.zoom;
-				const float y = (position.y + local.y - m_Camera.y) * m_Camera.zoom;
+				const float x = (world.x - m_Camera.x) * m_Camera.zoom;
+				const float y = (world.y - m_Camera.y) * m_Camera.zoom;
 
 				// Assumes world coordinates are pixels with origin at the top-left.
 				vertices.push_back(2.0f * x / width - 1.0f);
@@ -305,9 +306,9 @@ namespace SeraphimEngine::Windows
 
 		for (const auto& triangle : triangles)
 		{
-			appendVertex(object.GetVertex(triangle.PointA));
-			appendVertex(object.GetVertex(triangle.PointB));
-			appendVertex(object.GetVertex(triangle.PointC));
+			appendVertex(globalVertices[triangle.PointA]);
+			appendVertex(globalVertices[triangle.PointB]);
+			appendVertex(globalVertices[triangle.PointC]);
 		}
 
 		glUseProgram(m_State->program);

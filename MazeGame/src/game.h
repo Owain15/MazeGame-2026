@@ -24,7 +24,7 @@ namespace MazeGame
 
             std::vector<MazeGame::Wall> BuildMaze();
 
-            bool CanMoveTo(const SeraphimEngine::Object2D& object, const SeraphimEngine::Vector2D& moveVector) const;
+            bool CanMoveTo(const SeraphimEngine::Object2D& object) const;
 
         private:
 

@@ -20,25 +20,37 @@ namespace MazeGame
 
 	void Game::OnUpdate(float deltaTime)
 	{
-		float moveUnit = 100;
-		SeraphimEngine::Vector2D move = {0.0f,0.0f};
 
+		// Create copy of player to pdate based on inputs
+		SeraphimEngine::Object2D playerMove = m_Player;
+
+
+		// Update player position based on up & downinputs
+		float moveUnit = 100.0f; // pixels per second
 		if (m_Inputs.Up)
-		{ move.y -= (moveUnit * deltaTime); }
+		{ playerMove.IncrementPosition(playerMove.CalculateVector(  (moveUnit * deltaTime))); }
 
 		if (m_Inputs.Down)
-		{ move.y += (moveUnit * deltaTime); }
+		{ playerMove.IncrementPosition(playerMove.CalculateVector( -(moveUnit * deltaTime))); }
+
+
+
+		// Update player rotation based on left & right inputs
+		float rotateUnit = 1.0f; // radians per second
 
 		if (m_Inputs.Left)
-		{ move.x -= (moveUnit * deltaTime); }
+		{ playerMove.IncrementRotationRadians( - (rotateUnit * deltaTime)); }
 
 		if (m_Inputs.Right)
-		{ move.x += (moveUnit * deltaTime); }
+		{ playerMove.IncrementRotationRadians( rotateUnit * deltaTime); }
 
 		
-
-		if(Game::CanMoveTo(m_Player, move))
-		{ m_Player.IncrementPosition(move); }
+		// Check if playerMove is valid, if so update player position
+		if(Game::CanMoveTo(playerMove))
+		{ 
+			m_Player.SetPosition(playerMove.GetPosition());
+			m_Player.SetRotationRadians(playerMove.GetRotationRadians());
+		}
 
 	}
 
@@ -141,15 +153,12 @@ namespace MazeGame
 		return maze;
 	}
 
-	bool Game::CanMoveTo(const SeraphimEngine::Object2D& object, const SeraphimEngine::Vector2D& moveVector) const
+	bool Game::CanMoveTo(const SeraphimEngine::Object2D& object) const
 	{
 		
-		const auto& objectVertices = object.GetVertices();
-		const auto  objectPositionAfterMove = (object.GetPosition() + moveVector);
-
 		for (const auto& wall : m_Maze)
 		{
-			if (SeraphimEngine::Collider::Intersects(objectVertices, objectPositionAfterMove, wall))
+			if (SeraphimEngine::Collider::Intersects(object, wall))
 			{
 				// collition detected, move is invalid
 				return false;
