@@ -252,6 +252,7 @@ copy /Y "$(ProjectDir)..\SeraphimEngine\windows\triangle.frag" "$(OutDir)shaders
   <ItemGroup>
     <ClCompile Include="main.cpp" />
     <ClCompile Include="src\game.cpp" />
+    <ClCompile Include="src\level_01.cpp" />
     <ClCompile Include="src\player.cpp" />
     <ClCompile Include="src\wall.cpp" />
   </ItemGroup>
@@ -263,6 +264,7 @@ copy /Y "$(ProjectDir)..\SeraphimEngine\windows\triangle.frag" "$(OutDir)shaders
   <ItemGroup>
     <ClInclude Include="src\componentes.h" />
     <ClInclude Include="src\game.h" />
+    <ClInclude Include="src\level_01.h" />
     <ClInclude Include="src\player.h" />
     <ClInclude Include="src\wall.h" />
   </ItemGroup>

@@ -60,6 +60,7 @@
     <ClInclude Include="core\events_window.h" />
     <ClInclude Include="core\layer.h" />
     <ClInclude Include="core\layerStack.h" />
+    <ClInclude Include="core\layer_context.h" />
     <ClInclude Include="core\logging.h" />
     <ClInclude Include="core\object2D.h" />
     <ClInclude Include="core\renderer.h" />

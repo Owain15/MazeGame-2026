@@ -1,6 +1,7 @@
 
 #pragma once
 
+#include "layer_context.h"
 
 namespace SeraphimEngine
 {
@@ -11,7 +12,7 @@ namespace SeraphimEngine
 	{
 		public:
 			virtual ~Layer() = default;
-			virtual void OnAttach() {}
+			virtual void OnAttach(SeraphimEngine::LayerContext& Context) {}
 			virtual void OnDetach() {}
 			virtual void OnUpdate(float deltaTime) {}
 			virtual void OnRender(SeraphimEngine::Renderer& renderer) {}

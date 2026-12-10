@@ -11,6 +11,9 @@
     <ClCompile Include="src\game.cpp">
       <Filter>layers</Filter>
     </ClCompile>
+    <ClCompile Include="src\level_01.cpp">
+      <Filter>layers\levels\level_01</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <Filter Include="layers">
@@ -34,6 +37,9 @@
     <Filter Include="components\objects\player">
       <UniqueIdentifier>{c05deef8-8b0e-4cbc-932a-2e3cc8f2b708}</UniqueIdentifier>
     </Filter>
+    <Filter Include="layers\levels\level_01">
+      <UniqueIdentifier>{76ef94d5-09c3-47d9-b7a4-dd56959fd2ff}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\componentes.h">
@@ -47,6 +53,9 @@
     </ClInclude>
     <ClInclude Include="src\game.h">
       <Filter>layers</Filter>
+    </ClInclude>
+    <ClInclude Include="src\level_01.h">
+      <Filter>layers\levels\level_01</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

@@ -70,7 +70,15 @@ namespace SeraphimEngine::Windows
 	}
 
 	void Application::PushLayer(std::unique_ptr<SeraphimEngine::Layer> layer)
-	{ m_LayerStack.PushLayer(std::move(layer)); }
+	{ 
+		const auto size = m_Window.GetWindowResizeEvent();
+		
+		SeraphimEngine::LayerContext context{ m_Camera,{ static_cast<float>(size.GetWidth()), static_cast<float>(size.GetHeight()) }};
+
+		layer->OnAttach(context);
+
+		m_LayerStack.PushLayer(std::move(layer)); 
+	}
 
 	//void Application::PopLayer(SeraphimEngine::Layer* layer)
 	//{ m_LayerStack.PopLayer(layer); }
