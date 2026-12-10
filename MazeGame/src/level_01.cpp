@@ -155,29 +155,36 @@ namespace MazeGame
 	{
 		std::vector<MazeGame::Wall> maze;
 
-		maze.emplace_back(MazeGame::Wall(
-			SeraphimEngine::Vector2D{   0.0f,0.0f },
-			SeraphimEngine::Vector2D{ 800.0f,0.0f },
-			5.0f,
-			SeraphimEngine::Color{ 0.5f, 0.5f, 0.5f, 1.0f }));
+		maze.emplace_back(MazeGame::Wall(SeraphimEngine::Vector2D{   0.0f,0.0f   }, SeraphimEngine::Vector2D{ 800.0f,0.0f   }, 5.0f, SeraphimEngine::Color{ 0.5f, 0.5f, 0.5f, 1.0f }));
+		maze.emplace_back(MazeGame::Wall(SeraphimEngine::Vector2D{ 800.0f,0.0f   }, SeraphimEngine::Vector2D{ 800.0f,600.0f }, 5.0f, SeraphimEngine::Color{ 0.5f, 0.5f, 0.5f, 1.0f }));
+		maze.emplace_back(MazeGame::Wall(SeraphimEngine::Vector2D{ 800.0f,600.0f }, SeraphimEngine::Vector2D{   0.0f,600.0f }, 5.0f, SeraphimEngine::Color{ 0.5f, 0.5f, 0.5f, 1.0f }));
+		maze.emplace_back(MazeGame::Wall(SeraphimEngine::Vector2D{   0.0f,600.0f }, SeraphimEngine::Vector2D{   0.0f,0.0f   }, 5.0f, SeraphimEngine::Color{ 0.5f, 0.5f, 0.5f, 1.0f }));
 
-		maze.emplace_back(MazeGame::Wall(
-			SeraphimEngine::Vector2D{ 800.0f,0.0f },
-			SeraphimEngine::Vector2D{ 800.0f,600.0f },
-			5.0f,
-			SeraphimEngine::Color{ 0.5f, 0.5f, 0.5f, 1.0f }));
+		maze.emplace_back(MazeGame::Wall(SeraphimEngine::Vector2D{   0.0f,500.0f }, SeraphimEngine::Vector2D{ 300.0f,500.0f }, 5.0f, SeraphimEngine::Color{ 0.5f, 0.5f, 0.5f, 1.0f }));
+		maze.emplace_back(MazeGame::Wall(SeraphimEngine::Vector2D{ 400.0f,602.0f }, SeraphimEngine::Vector2D{ 400.0f,398.0f }, 5.0f, SeraphimEngine::Color{ 0.5f, 0.5f, 0.5f, 1.0f }));
+		maze.emplace_back(MazeGame::Wall(SeraphimEngine::Vector2D{ 200.0f,300.0f }, SeraphimEngine::Vector2D{ 700.0f,300.0f }, 5.0f, SeraphimEngine::Color{ 0.5f, 0.5f, 0.5f, 1.0f }));
+		maze.emplace_back(MazeGame::Wall(SeraphimEngine::Vector2D{ 300.0f,502.0f }, SeraphimEngine::Vector2D{ 300.0f,298.0f }, 5.0f, SeraphimEngine::Color{ 0.5f, 0.5f, 0.5f, 1.0f }));
+		maze.emplace_back(MazeGame::Wall(SeraphimEngine::Vector2D{ 200.0f,402.0f }, SeraphimEngine::Vector2D{ 200.0f,298.0f }, 5.0f, SeraphimEngine::Color{ 0.5f, 0.5f, 0.5f, 1.0f }));
+		maze.emplace_back(MazeGame::Wall(SeraphimEngine::Vector2D{ 500.0f,402.0f }, SeraphimEngine::Vector2D{ 500.0f,298.0f }, 5.0f, SeraphimEngine::Color{ 0.5f, 0.5f, 0.5f, 1.0f }));
+		maze.emplace_back(MazeGame::Wall(SeraphimEngine::Vector2D{ 500.0f,500.0f }, SeraphimEngine::Vector2D{ 700.0f,500.0f }, 5.0f, SeraphimEngine::Color{ 0.5f, 0.5f, 0.5f, 1.0f }));
+		maze.emplace_back(MazeGame::Wall(SeraphimEngine::Vector2D{ 700.0f,502.0f }, SeraphimEngine::Vector2D{ 700.0f,398.0f }, 5.0f, SeraphimEngine::Color{ 0.5f, 0.5f, 0.5f, 1.0f }));
+		maze.emplace_back(MazeGame::Wall(SeraphimEngine::Vector2D{ 600.0f,502.0f }, SeraphimEngine::Vector2D{ 600.0f,398.0f }, 5.0f, SeraphimEngine::Color{ 0.5f, 0.5f, 0.5f, 1.0f }));
+		maze.emplace_back(MazeGame::Wall(SeraphimEngine::Vector2D{ 700.0f,400.0f }, SeraphimEngine::Vector2D{ 600.0f,400.0f }, 5.0f, SeraphimEngine::Color{ 0.5f, 0.5f, 0.5f, 1.0f }));
+		maze.emplace_back(MazeGame::Wall(SeraphimEngine::Vector2D{   0.0f,300.0f }, SeraphimEngine::Vector2D{ 100.0f,300.0f }, 5.0f, SeraphimEngine::Color{ 0.5f, 0.5f, 0.5f, 1.0f }));
+		maze.emplace_back(MazeGame::Wall(SeraphimEngine::Vector2D{ 100.0f,298.0f }, SeraphimEngine::Vector2D{ 100.0f,402.0f }, 5.0f, SeraphimEngine::Color{ 0.5f, 0.5f, 0.5f, 1.0f }));
+		maze.emplace_back(MazeGame::Wall(SeraphimEngine::Vector2D{ 100.0f,202.0f }, SeraphimEngine::Vector2D{ 100.0f, 98.0f }, 5.0f, SeraphimEngine::Color{ 0.5f, 0.5f, 0.5f, 1.0f }));
+		maze.emplace_back(MazeGame::Wall(SeraphimEngine::Vector2D{ 100.0f,100.0f }, SeraphimEngine::Vector2D{ 200.0f,100.0f }, 5.0f, SeraphimEngine::Color{ 0.5f, 0.5f, 0.5f, 1.0f }));
+		maze.emplace_back(MazeGame::Wall(SeraphimEngine::Vector2D{ 200.0f, 98.0f }, SeraphimEngine::Vector2D{ 200.0f,202.0f }, 5.0f, SeraphimEngine::Color{ 0.5f, 0.5f, 0.5f, 1.0f }));
+		maze.emplace_back(MazeGame::Wall(SeraphimEngine::Vector2D{ 300.0f,200.0f }, SeraphimEngine::Vector2D{ 600.0f,200.0f }, 5.0f, SeraphimEngine::Color{ 0.5f, 0.5f, 0.5f, 1.0f }));
+		maze.emplace_back(MazeGame::Wall(SeraphimEngine::Vector2D{ 300.0f, 98.0f }, SeraphimEngine::Vector2D{ 300.0f,  0.0f }, 5.0f, SeraphimEngine::Color{ 0.5f, 0.5f, 0.5f, 1.0f }));
+		maze.emplace_back(MazeGame::Wall(SeraphimEngine::Vector2D{ 600.0f, 98.0f }, SeraphimEngine::Vector2D{ 600.0f,202.0f }, 5.0f, SeraphimEngine::Color{ 0.5f, 0.5f, 0.5f, 1.0f }));
+		maze.emplace_back(MazeGame::Wall(SeraphimEngine::Vector2D{ 700.0f,100.0f }, SeraphimEngine::Vector2D{ 800.0f,100.0f }, 5.0f, SeraphimEngine::Color{ 0.5f, 0.5f, 0.5f, 1.0f }));
+		maze.emplace_back(MazeGame::Wall(SeraphimEngine::Vector2D{ 700.0f,302.0f }, SeraphimEngine::Vector2D{ 700.0f,198.0f }, 5.0f, SeraphimEngine::Color{ 0.5f, 0.5f, 0.5f, 1.0f }));
+		maze.emplace_back(MazeGame::Wall(SeraphimEngine::Vector2D{ 500.0f,102.0f }, SeraphimEngine::Vector2D{ 500.0f,  0.0f }, 5.0f, SeraphimEngine::Color{ 0.5f, 0.5f, 0.5f, 1.0f }));
+		maze.emplace_back(MazeGame::Wall(SeraphimEngine::Vector2D{ 600.0f, 98.0f }, SeraphimEngine::Vector2D{ 600.0f,202.0f }, 5.0f, SeraphimEngine::Color{ 0.5f, 0.5f, 0.5f, 1.0f }));
+		maze.emplace_back(MazeGame::Wall(SeraphimEngine::Vector2D{ 400.0f,100.0f }, SeraphimEngine::Vector2D{ 500.0f,100.0f }, 5.0f, SeraphimEngine::Color{ 0.5f, 0.5f, 0.5f, 1.0f }));
 
-		maze.emplace_back(MazeGame::Wall(
-			SeraphimEngine::Vector2D{ 800.0f,600.0f },
-			SeraphimEngine::Vector2D{   0.0f,600.0f },
-			5.0f,
-			SeraphimEngine::Color{ 0.5f, 0.5f, 0.5f, 1.0f }));
 
-		maze.emplace_back(MazeGame::Wall(
-			SeraphimEngine::Vector2D{   0.0f,600.0f },
-			SeraphimEngine::Vector2D{   0.0f,0.0f },
-			5.0f,
-			SeraphimEngine::Color{ 0.5f, 0.5f, 0.5f, 1.0f }));
 
 		return maze;
 	}
