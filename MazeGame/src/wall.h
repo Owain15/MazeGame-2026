@@ -13,21 +13,18 @@ namespace MazeGame
 
 			//Wall();
 
-			Wall(SeraphimEngine::Vector2D pointA, SeraphimEngine::Vector2D pointB, float thickness = 5.0f, SeraphimEngine::Color color = SeraphimEngine::Color{ 1.0f, 0.0f, 0.0f, 1.0f });
+			Wall(SeraphimEngine::Geometery2D::Point pointA, SeraphimEngine::Geometery2D::Point pointB, float thickness = 5.0f, SeraphimEngine::Color color = SeraphimEngine::Color{ 1.0f, 0.0f, 0.0f, 1.0f });
 
-			~Wall() = default;
+			//~Wall() = default;
 
-			//const SeraphimEngine::Vector2D& GetPointA() const;
-			//const SeraphimEngine::Vector2D& GetPointB() const;
-			float GetThickness() const;
-
-	private:
-
-		std::vector<SeraphimEngine::Vector2D> MakeWallVertices(SeraphimEngine::Vector2D pointA, SeraphimEngine::Vector2D pointB, float thickness);
+			//const SeraphimEngine::Geometery2D::Point& GetPointA() const;
+			//const SeraphimEngine::Geometery2D::Point& GetPointB() const;
 
 	private:
 
-		float m_Thickness;
+		static std::unique_ptr<SeraphimEngine::Shape::Square> InitShape(SeraphimEngine::Geometery2D::Point pointA, SeraphimEngine::Geometery2D::Point pointB, float thickness);
+		
+	private:
 
 		SeraphimEngine::Collider m_Collider;
 	};

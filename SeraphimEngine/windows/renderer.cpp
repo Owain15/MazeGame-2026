@@ -294,10 +294,10 @@ namespace SeraphimEngine::Windows
 
 		const auto globalVertices = object.GetVerticesGlobal();
 
-		const auto appendVertex = [&](const SeraphimEngine::Vector2D& world)
+		const auto appendVertex = [&](const SeraphimEngine::Geometery2D::Point& world)
 			{
-				const float x = (world.x - m_Camera.x) * m_Camera.zoom;
-				const float y = (world.y - m_Camera.y) * m_Camera.zoom;
+				const float x = (world.GetX() - m_Camera.x) * m_Camera.zoom;
+				const float y = (world.GetY() - m_Camera.y) * m_Camera.zoom;
 
 				// Assumes world coordinates are pixels with origin at the top-left.
 				vertices.push_back(2.0f * x / width - 1.0f);

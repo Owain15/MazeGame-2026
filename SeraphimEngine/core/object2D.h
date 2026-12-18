@@ -3,50 +3,69 @@
 
 #include "renderer_structs.h" // Rect & Color
 
+#include "shapes.h"
+
 #include <vector>
 #include <cstdint>
+#include <memory>
 
 namespace SeraphimEngine
 {
+	
 	class Object2D
 	{
-		// Properties
+		
 		protected:
+		// Properties
+		// 
+			// shape data, in local-space
+			std::unique_ptr<SeraphimEngine::Shape::BaseClass> m_Shape;
 
 			// world-space position
-			SeraphimEngine::Vector2D m_Position; 
+			SeraphimEngine::Geometery2D::Point m_Position; 
 			
 			// world-space rotation in radians
 			float m_Rotation; 
 
 			// world-space rotation offset, reative to m_Position, used for rotation pivot point
-			SeraphimEngine::Vector2D m_RotationOffset; 
+			SeraphimEngine::Geometery2D::Vector m_RotationOffset; 
 			
-			// local-space points, at least 3
-			std::vector<Vector2D> m_Vertices; 
-			
+			// Run an circumcircle test on the object, if true, then m_CircumRadius is used for collision detection
+			bool m_DoCircumcircle;
+
 			// local-space indices, at least 3
 			std::vector<Tris> m_TrisMesh;
 
 			Color m_Color;
 
-		// Functions
+	
 		public :
+		// Functions
+
+			Object2D(SeraphimEngine::Geometery2D::Point position, std::unique_ptr<SeraphimEngine::Shape::BaseClass> shape,
+				     const Color& color = { 0.1f, 0.0f, 0.0f, 0.1f });
+
+			Object2D(const Object2D&) = delete;
+			Object2D& operator = (const Object2D&) = delete;
+			Object2D(Object2D&&) noexcept = default;
+			Object2D& operator = (Object2D&&) noexcept = default;
 
 			virtual ~Object2D() = default;
 
-			SeraphimEngine::Vector2D GetPosition() const;
+			SeraphimEngine::Geometery2D::Point GetPosition() const;
 			
 			void SetPosition(const float x, const float y);
-			void SetPosition(const SeraphimEngine::Vector2D& position);
+			void SetPosition(const SeraphimEngine::Geometery2D::Point& position);
 
-			void IncrementPosition(const SeraphimEngine::Vector2D& deltaPosition);
+			void IncrementPosition(const SeraphimEngine::Geometery2D::Vector& deltaPosition);
 
-			const std::vector<SeraphimEngine::Vector2D>& GetVerticesLocal() const;
-
-			std::vector<SeraphimEngine::Vector2D> GetVerticesGlobal() const;
-
-			const SeraphimEngine::Vector2D& GetVertex(std::size_t index) const;
+			const SeraphimEngine::Geometery2D::Point& GetVertexLocal(std::size_t index) const;
+			const SeraphimEngine::Geometery2D::Point& GetVertexGlobal(std::size_t index) const;
+			
+			
+			const std::vector<SeraphimEngine::Geometery2D::Point>& GetVerticesLocal() const;
+			std::vector<SeraphimEngine::Geometery2D::Point> GetVerticesGlobal() const;
+			
 
 			const std::vector<SeraphimEngine::Tris>& GetTrisMesh() const;
 
@@ -60,17 +79,18 @@ namespace SeraphimEngine
 			void IncrementRotationRadians(float deltaRotation);
 			void IncrementRotationDegrees(float deltaRotation);
 
-			const SeraphimEngine::Vector2D& GetRotationOffset() const;
-			void SetRotationOffset(const SeraphimEngine::Vector2D& offset);
-			void IncrementRotationOffset(const SeraphimEngine::Vector2D& deltaOffset);
+			const SeraphimEngine::Geometery2D::Vector& GetRotationOffset() const;
+			void SetRotationOffset(const SeraphimEngine::Geometery2D::Vector& offset);
+			void IncrementRotationOffset(const SeraphimEngine::Geometery2D::Vector& deltaOffset);
 
 			const SeraphimEngine::Color& GetColor() const;
 
-			SeraphimEngine::Vector2D CalculateVector(float deltaMove) const;
+			bool DoCircumcircle() const;
+			void SetDoCircumcircle(bool doCircumcircle);
+
+			SeraphimEngine::Geometery2D::Vector CalculateVector(float magnitude) const;
 
 		protected:
-
-			Object2D(const SeraphimEngine::Vector2D& position, const std::vector<SeraphimEngine::Vector2D>& vertices, const SeraphimEngine::Color& color = {0.1f,0.0f,0.0f,0.1f});
 
 			std::vector<SeraphimEngine::Tris> CalculateTrisMesh() const;
 

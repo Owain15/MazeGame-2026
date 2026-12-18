@@ -21,36 +21,36 @@ namespace MazeGame
 	void Game::OnUpdate(float deltaTime)
 	{
 
-		// Create copy of player to pdate based on inputs
-		SeraphimEngine::Object2D playerMove = m_Player;
+		//// Create copy of player to pdate based on inputs
+		//SeraphimEngine::Object2D playerMove = m_Player;
 
 
-		// Update player position based on up & downinputs
-		float moveUnit = 100.0f; // pixels per second
-		if (m_Inputs.Up)
-		{ playerMove.IncrementPosition(playerMove.CalculateVector(  (moveUnit * deltaTime))); }
+		//// Update player position based on up & downinputs
+		//float moveUnit = 100.0f; // pixels per second
+		//if (m_Inputs.Up)
+		//{ playerMove.IncrementPosition(playerMove.CalculateVector(  (moveUnit * deltaTime))); }
 
-		if (m_Inputs.Down)
-		{ playerMove.IncrementPosition(playerMove.CalculateVector( -(moveUnit * deltaTime))); }
+		//if (m_Inputs.Down)
+		//{ playerMove.IncrementPosition(playerMove.CalculateVector( -(moveUnit * deltaTime))); }
 
 
 
-		// Update player rotation based on left & right inputs
-		float rotateUnit = 1.0f; // radians per second
+		//// Update player rotation based on left & right inputs
+		//float rotateUnit = 1.0f; // radians per second
 
-		if (m_Inputs.Left)
-		{ playerMove.IncrementRotationRadians( - (rotateUnit * deltaTime)); }
+		//if (m_Inputs.Left)
+		//{ playerMove.IncrementRotationRadians( - (rotateUnit * deltaTime)); }
 
-		if (m_Inputs.Right)
-		{ playerMove.IncrementRotationRadians( rotateUnit * deltaTime); }
+		//if (m_Inputs.Right)
+		//{ playerMove.IncrementRotationRadians( rotateUnit * deltaTime); }
 
-		
-		// Check if playerMove is valid, if so update player position
-		if(Game::CanMoveTo(playerMove))
-		{ 
-			m_Player.SetPosition(playerMove.GetPosition());
-			m_Player.SetRotationRadians(playerMove.GetRotationRadians());
-		}
+		//
+		//// Check if playerMove is valid, if so update player position
+		//if(Game::CanMoveTo(playerMove))
+		//{ 
+		//	m_Player.SetPosition(playerMove.GetPosition());
+		//	m_Player.SetRotationRadians(playerMove.GetRotationRadians());
+		//}
 
 	}
 
@@ -138,14 +138,14 @@ namespace MazeGame
 		std::vector<MazeGame::Wall> maze;
 
 		maze.emplace_back(MazeGame::Wall(
-			SeraphimEngine::Vector2D{ 100.0f,100.0f },
-			SeraphimEngine::Vector2D{ 400.0f,300.0f },
+			SeraphimEngine::Geometery2D::Point{ 100.0f,100.0f },
+			SeraphimEngine::Geometery2D::Point{ 400.0f,300.0f },
 			5.0f,
 			SeraphimEngine::Color{ 0.5f, 0.5f, 0.5f, 1.0f }));
 
 		maze.emplace_back(MazeGame::Wall(
-			SeraphimEngine::Vector2D{ 400.0f,300.0f },
-			SeraphimEngine::Vector2D{ 800.0f,300.0f },
+			SeraphimEngine::Geometery2D::Point{ 400.0f,300.0f },
+			SeraphimEngine::Geometery2D::Point{ 800.0f,300.0f },
 			5.0f,
 			SeraphimEngine::Color{ 0.5f, 0.5f, 0.5f, 1.0f }));
 

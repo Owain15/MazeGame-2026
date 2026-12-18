@@ -67,6 +67,45 @@
     <Filter Include="core\layers\layerStack">
       <UniqueIdentifier>{4454b919-3748-4ee7-809b-bfde03d970f6}</UniqueIdentifier>
     </Filter>
+    <Filter Include="core\physics\hitbox">
+      <UniqueIdentifier>{45200eb9-0574-4149-9a8c-ff2540daaf29}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="core\components\shapes">
+      <UniqueIdentifier>{7dc607dd-ce98-429a-bc9f-edb782cfe1d1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="core\components\shapes\square">
+      <UniqueIdentifier>{3f4330a2-27b9-4aa8-9e3d-75519cb38af8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="core\components\shapes\triangle">
+      <UniqueIdentifier>{88e776ce-076a-4287-a59f-1c727d5b944d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="core\components\shapes\custom">
+      <UniqueIdentifier>{0052fccf-c4d8-476f-a577-d5ff26921f11}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="core\geometery">
+      <UniqueIdentifier>{8db5716c-02fa-48fd-bf10-5b0536667cd4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="core\geometery\2D">
+      <UniqueIdentifier>{391679d0-46b9-4546-ab37-ab33793641e5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="core\geometery\2D\point">
+      <UniqueIdentifier>{f02fa969-39a5-4e0d-b7dd-d90764984d1c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="core\geometery\2D\line">
+      <UniqueIdentifier>{5c3e28d3-3d10-4827-b9cb-754f66c95756}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="core\geometery\2D\vector">
+      <UniqueIdentifier>{f28eab53-35f9-4a38-a60d-f5cab85a7819}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="core\geometery\2D\polygon">
+      <UniqueIdentifier>{e8321a0a-daed-4400-b32d-1f179ca1bade}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="core\components\shapes\circle">
+      <UniqueIdentifier>{f3980b7c-2c74-4460-ba40-cfa002da012f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="core\components\shapes\baseClass">
+      <UniqueIdentifier>{29edc8ae-d9c4-4c53-91ab-cc03f1bbc2b7}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="core\window.cpp">
@@ -107,6 +146,36 @@
     </ClCompile>
     <ClCompile Include="core\layerStack.cpp">
       <Filter>core\layers\layerStack</Filter>
+    </ClCompile>
+    <ClCompile Include="core\shape_triangle.cpp">
+      <Filter>core\components\shapes\triangle</Filter>
+    </ClCompile>
+    <ClCompile Include="core\shape_square.cpp">
+      <Filter>core\components\shapes\square</Filter>
+    </ClCompile>
+    <ClCompile Include="core\hitbox.cpp">
+      <Filter>core\physics\hitbox</Filter>
+    </ClCompile>
+    <ClCompile Include="core\shape_custom.cpp">
+      <Filter>core\components\shapes\custom</Filter>
+    </ClCompile>
+    <ClCompile Include="core\geometery_2d_line.cpp">
+      <Filter>core\geometery\2D\line</Filter>
+    </ClCompile>
+    <ClCompile Include="core\geometery_2d_point.cpp">
+      <Filter>core\geometery\2D\point</Filter>
+    </ClCompile>
+    <ClCompile Include="core\geometery_2d_vector.cpp">
+      <Filter>core\geometery\2D\vector</Filter>
+    </ClCompile>
+    <ClCompile Include="core\geometery_2d_polgon.cpp">
+      <Filter>core\geometery\2D\polygon</Filter>
+    </ClCompile>
+    <ClCompile Include="core\shape_circle.cpp">
+      <Filter>core\components\shapes\circle</Filter>
+    </ClCompile>
+    <ClCompile Include="core\shape_baseClass.cpp">
+      <Filter>core\components\shapes\baseClass</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -166,6 +235,42 @@
     </ClInclude>
     <ClInclude Include="core\layerStack.h">
       <Filter>core\layers\layerStack</Filter>
+    </ClInclude>
+    <ClInclude Include="core\shapes.h">
+      <Filter>core\components\shapes</Filter>
+    </ClInclude>
+    <ClInclude Include="core\shape_triangle.h">
+      <Filter>core\components\shapes\triangle</Filter>
+    </ClInclude>
+    <ClInclude Include="core\shape_square.h">
+      <Filter>core\components\shapes\square</Filter>
+    </ClInclude>
+    <ClInclude Include="core\hitbox.h">
+      <Filter>core\physics\hitbox</Filter>
+    </ClInclude>
+    <ClInclude Include="core\shape_custom.h">
+      <Filter>core\components\shapes\custom</Filter>
+    </ClInclude>
+    <ClInclude Include="core\geometery.h">
+      <Filter>core\geometery</Filter>
+    </ClInclude>
+    <ClInclude Include="core\geometery_2d_line.h">
+      <Filter>core\geometery\2D\line</Filter>
+    </ClInclude>
+    <ClInclude Include="core\geometery_2d_point.h">
+      <Filter>core\geometery\2D\point</Filter>
+    </ClInclude>
+    <ClInclude Include="core\geometery_2d_vector.h">
+      <Filter>core\geometery\2D\vector</Filter>
+    </ClInclude>
+    <ClInclude Include="core\geometery_2d_polgon.h">
+      <Filter>core\geometery\2D\polygon</Filter>
+    </ClInclude>
+    <ClInclude Include="core\shape_circle.h">
+      <Filter>core\components\shapes\circle</Filter>
+    </ClInclude>
+    <ClInclude Include="core\shape_baseClass.h">
+      <Filter>core\components\shapes\baseClass</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

@@ -14,6 +14,9 @@
     <ClCompile Include="src\level_01.cpp">
       <Filter>layers\levels\level_01</Filter>
     </ClCompile>
+    <ClCompile Include="src\endpoint.cpp">
+      <Filter>components\objects\endpoint</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <Filter Include="layers">
@@ -40,6 +43,9 @@
     <Filter Include="layers\levels\level_01">
       <UniqueIdentifier>{76ef94d5-09c3-47d9-b7a4-dd56959fd2ff}</UniqueIdentifier>
     </Filter>
+    <Filter Include="components\objects\endpoint">
+      <UniqueIdentifier>{2468aa8c-0316-4382-9ee7-8351636da818}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\componentes.h">
@@ -56,6 +62,9 @@
     </ClInclude>
     <ClInclude Include="src\level_01.h">
       <Filter>layers\levels\level_01</Filter>
+    </ClInclude>
+    <ClInclude Include="src\endpoint.h">
+      <Filter>components\objects\endpoint</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

@@ -34,10 +34,20 @@
     <ClCompile Include="core\events.cpp" />
     <ClCompile Include="core\events_dispatcher.cpp" />
     <ClCompile Include="core\events_window.cpp" />
+    <ClCompile Include="core\shape_baseClass.cpp" />
+    <ClCompile Include="core\shape_circle.cpp" />
+    <ClCompile Include="core\geometery_2d_line.cpp" />
+    <ClCompile Include="core\geometery_2d_point.cpp" />
+    <ClCompile Include="core\geometery_2d_polgon.cpp" />
+    <ClCompile Include="core\geometery_2d_vector.cpp" />
+    <ClCompile Include="core\hitbox.cpp" />
     <ClCompile Include="core\layer.cpp" />
     <ClCompile Include="core\layerStack.cpp" />
     <ClCompile Include="core\logging.cpp" />
     <ClCompile Include="core\object2D.cpp" />
+    <ClCompile Include="core\shape_custom.cpp" />
+    <ClCompile Include="core\shape_square.cpp" />
+    <ClCompile Include="core\shape_triangle.cpp" />
     <ClCompile Include="core\window.cpp">
       <ObjectFileName>$(IntDir)core_window.obj</ObjectFileName>
     </ClCompile>
@@ -58,6 +68,14 @@
     <ClInclude Include="core\events_keybord.h" />
     <ClInclude Include="core\events_types.h" />
     <ClInclude Include="core\events_window.h" />
+    <ClInclude Include="core\geometery.h" />
+    <ClInclude Include="core\shape_baseClass.h" />
+    <ClInclude Include="core\shape_circle.h" />
+    <ClInclude Include="core\geometery_2d_line.h" />
+    <ClInclude Include="core\geometery_2d_point.h" />
+    <ClInclude Include="core\geometery_2d_polgon.h" />
+    <ClInclude Include="core\geometery_2d_vector.h" />
+    <ClInclude Include="core\hitbox.h" />
     <ClInclude Include="core\layer.h" />
     <ClInclude Include="core\layerStack.h" />
     <ClInclude Include="core\layer_context.h" />
@@ -65,6 +83,10 @@
     <ClInclude Include="core\object2D.h" />
     <ClInclude Include="core\renderer.h" />
     <ClInclude Include="core\renderer_structs.h" />
+    <ClInclude Include="core\shapes.h" />
+    <ClInclude Include="core\shape_custom.h" />
+    <ClInclude Include="core\shape_square.h" />
+    <ClInclude Include="core\shape_triangle.h" />
     <ClInclude Include="core\window.h" />
     <ClInclude Include="windows\application.h" />
     <ClInclude Include="windows\renderer.h" />

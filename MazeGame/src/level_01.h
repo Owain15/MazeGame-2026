@@ -32,6 +32,8 @@ namespace MazeGame
 
             MazeGame::Player m_Player;
 
+			MazeGame::Endpoint m_Endpoint;
+
             std::vector<MazeGame::Wall> m_Maze;
 
             struct Inputs

@@ -7,27 +7,27 @@
 namespace SeraphimEngine
 {
 
-	bool Collider::Intersects(const SeraphimEngine::Vector2D& LineA_Point1, const SeraphimEngine::Vector2D& LineA_Point2,
-		                      const SeraphimEngine::Vector2D& LineB_Point1, const SeraphimEngine::Vector2D& LineB_Point2)
+	bool Collider::Intersects(const SeraphimEngine::Geometery2D::Point& LineA_Point1, const SeraphimEngine::Geometery2D::Point& LineA_Point2,
+		                      const SeraphimEngine::Geometery2D::Point& LineB_Point1, const SeraphimEngine::Geometery2D::Point& LineB_Point2)
 	{
 		constexpr float epsilon = 1e-6f;
 
-		const auto cross = [](const SeraphimEngine::Vector2D& p,
-			const SeraphimEngine::Vector2D& q,
-			const SeraphimEngine::Vector2D& r)
+		const auto cross = [](const SeraphimEngine::Geometery2D::Point& p,
+			const SeraphimEngine::Geometery2D::Point& q,
+			const SeraphimEngine::Geometery2D::Point& r)
 			{
-				return (q.x - p.x) * (r.y - p.y)
-					 - (q.y - p.y) * (r.x - p.x);
+				return (q.GetX() - p.GetX()) * (r.GetY() - p.GetY())
+					 - (q.GetY() - p.GetY()) * (r.GetX() - p.GetX());
 			};
 
-		const auto onSegment = [epsilon](const SeraphimEngine::Vector2D& p,
-			const SeraphimEngine::Vector2D& q,
-			const SeraphimEngine::Vector2D& r)
+		const auto onSegment = [epsilon](const SeraphimEngine::Geometery2D::Point& p,
+			const SeraphimEngine::Geometery2D::Point& q,
+			const SeraphimEngine::Geometery2D::Point& r)
 			{
-				return q.x >= (std::min)(p.x, r.x) - epsilon
-					&& q.x <= (std::max)(p.x, r.x) + epsilon
-					&& q.y >= (std::min)(p.y, r.y) - epsilon
-					&& q.y <= (std::max)(p.y, r.y) + epsilon;
+				return q.GetX() >= (std::min)(p.GetX(), r.GetX()) - epsilon
+					&& q.GetX() <= (std::max)(p.GetX(), r.GetX()) + epsilon
+					&& q.GetY() >= (std::min)(p.GetY(), r.GetY()) - epsilon
+					&& q.GetY() <= (std::max)(p.GetY(), r.GetY()) + epsilon;
 			};
 
 		const float o1 = cross(LineA_Point1, LineA_Point2, LineB_Point1);
@@ -48,7 +48,10 @@ namespace SeraphimEngine
 
 	}
 
-	bool Collider::Intersects(const std::vector<SeraphimEngine::Vector2D>& ShapeA, const std::vector<SeraphimEngine::Vector2D>& ShapeB)
+	bool Collider::Intersects(const SeraphimEngine::Geometery2D::Line& LineA, const SeraphimEngine::Geometery2D::Line& LineB)
+	{ return Intersects(LineA.GetPointA(), LineA.GetPointB(), LineB.GetPointA(), LineB.GetPointB()); }
+
+	bool Collider::Intersects(const std::vector<SeraphimEngine::Geometery2D::Point>& ShapeA, const std::vector<SeraphimEngine::Geometery2D::Point>& ShapeB)
 	{
 		if (ShapeA.size() < 2 || ShapeB.size() < 2)
 		{ return false; }

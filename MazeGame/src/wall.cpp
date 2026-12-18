@@ -8,43 +8,35 @@
 namespace MazeGame
 {
 
-	Wall::Wall(SeraphimEngine::Vector2D pointA, SeraphimEngine::Vector2D pointB, float thickness, SeraphimEngine::Color color)
-		: Object2D(pointA, MakeWallVertices(pointA, pointB, thickness), color),
-		m_Collider(),
-		m_Thickness(thickness)
-	{}
-
-
-
-	//const SeraphimEngine::Vector2D& Wall::GetPointA() const
-	//{ return m_Point.A; }
-
-	//const SeraphimEngine::Vector2D& Wall::GetPointB() const
-	//{ return m_Point.B; }
-
-	float Wall::GetThickness() const
-	{ return m_Thickness; }
-
-	std::vector<SeraphimEngine::Vector2D> Wall::MakeWallVertices(SeraphimEngine::Vector2D pointA, SeraphimEngine::Vector2D pointB, float thickness)
+	Wall::Wall(SeraphimEngine::Geometery2D::Point pointA, SeraphimEngine::Geometery2D::Point pointB, float thickness, SeraphimEngine::Color color)
+		: Object2D({((pointA.GetX() + pointB.GetX()) * 0.5f),((pointA.GetY() + pointB.GetY()) * 0.5f)},
+			       InitShape(pointA, pointB, thickness), 
+			       color),
+		m_Collider()
 	{
-		const float dx = pointB.x - pointA.x;
-		const float dy = pointB.y - pointA.y;
-		const float length = std::hypot(dx, dy);
-
-		if (length == 0.0f || thickness <= 0.0f)
-		{ throw std::invalid_argument("Wall endpoints cannot be the same point and thickness must be positive."); }
-		
-		const float halfThickness = thickness / 2.0f;
-		const float offsetX = -dy / length * halfThickness;
-		const float offsetY =  dx / length * halfThickness;
-
-		return {  
-				 {      offsetX,      offsetY },
-				 { dx + offsetX, dy + offsetY },
-				 { dx - offsetX, dy - offsetY },
-				 {    - offsetX,    - offsetY }
-			   };
+		SetRotationRadians(std::atan2(pointB.GetY() - pointA.GetY(),pointB.GetX() - pointA.GetX()));
 	}
 
+
+
+	//const SeraphimEngine::Geometery2D::Point& Wall::GetPointA() const
+	//{ return m_Point.A; }
+
+	//const SeraphimEngine::Geometery2D::Point& Wall::GetPointB() const
+	//{ return m_Point.B; }
+
+
+	std::unique_ptr<SeraphimEngine::Shape::Square> Wall::InitShape(SeraphimEngine::Geometery2D::Point pointA, SeraphimEngine::Geometery2D::Point pointB, float thickness)
+	{
+		const float dx = pointB.GetX() - pointA.GetX();
+		const float dy = pointB.GetY() - pointA.GetY();
+		const float length = std::hypot(dx, dy);
+
+		if (!std::isfinite(length) || length <= 0.0f ||
+			!std::isfinite(thickness) || thickness <= 0.0f)
+			throw std::invalid_argument("Wall length and thickness must be finite and positive.");
+
+		return std::make_unique<SeraphimEngine::Shape::Square>(length, thickness);
+	}
 
 }

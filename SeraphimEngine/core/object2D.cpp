@@ -7,52 +7,79 @@
 namespace SeraphimEngine
 {
 
-	Object2D::Object2D(const SeraphimEngine::Vector2D& position, const std::vector<SeraphimEngine::Vector2D>& vertices, const SeraphimEngine::Color& color)
-		: m_Position(position), m_Rotation(0.0f), m_RotationOffset({0.0f, 0.0f}), m_Vertices(vertices), m_TrisMesh(CalculateTrisMesh()), m_Color(color) { }
-	
-	SeraphimEngine::Vector2D Object2D::GetPosition() const
+	Object2D::Object2D(SeraphimEngine::Geometery2D::Point position, std::unique_ptr<SeraphimEngine::Shape::BaseClass> shape, const Color& color)
+		: m_Shape(std::move(shape)),
+		  m_Position(position),
+		  m_Rotation(0.0f),
+		  m_RotationOffset{ 0.0f, 0.0f },
+		  m_DoCircumcircle(false),
+		  m_Color(color)
+	{
+		m_TrisMesh = CalculateTrisMesh();
+	}
+
+	SeraphimEngine::Geometery2D::Point Object2D::GetPosition() const
 	{ return m_Position; }
 
 	void Object2D::SetPosition(const float x, const float y)
-	{ SetPosition(SeraphimEngine::Vector2D{x,y}); }
+	{ SetPosition(SeraphimEngine::Geometery2D::Point{x,y}); }
 
-	void Object2D::SetPosition(const SeraphimEngine::Vector2D& position)
+	void Object2D::SetPosition(const SeraphimEngine::Geometery2D::Point& position)
 	{ m_Position = position; }
 
-	void Object2D::IncrementPosition(const SeraphimEngine::Vector2D& deltaPosition)
+	void Object2D::IncrementPosition(const SeraphimEngine::Geometery2D::Vector& deltaPosition)
 	{ m_Position += deltaPosition; }
 
-	const std::vector<SeraphimEngine::Vector2D>& Object2D::GetVerticesLocal() const
-	{ return m_Vertices; }
+	const std::vector<SeraphimEngine::Geometery2D::Point>& Object2D::GetVerticesLocal() const
+	{ return m_Shape->GetVertices(); }
 
-	std::vector<SeraphimEngine::Vector2D> Object2D::GetVerticesGlobal() const
+	std::vector<SeraphimEngine::Geometery2D::Point> Object2D::GetVerticesGlobal() const
 	{
-		std::vector<SeraphimEngine::Vector2D> globalVertices;
-		globalVertices.reserve(m_Vertices.size());
-		for (const auto& vertex : m_Vertices)
+		const std::vector< SeraphimEngine::Geometery2D::Point>& localVertices = GetVerticesLocal();
+
+		std::vector<SeraphimEngine::Geometery2D::Point> globalVertices;
+		globalVertices.reserve(localVertices.size());
+
+		for (size_t i = 0; i < localVertices.size(); ++i)
 		{
-			// Apply rotation and translation to each vertex
-			const float x = vertex.x - m_RotationOffset.x;
-			const float y = vertex.y - m_RotationOffset.y;
-			
-			const float rotatedX = x * cos(m_Rotation) - y * sin(m_Rotation);
-			const float rotatedY = x * sin(m_Rotation) + y * cos(m_Rotation);
-			
-			globalVertices.emplace_back(
-										 m_Position.x + m_RotationOffset.x + rotatedX, 
-										 m_Position.y + m_RotationOffset.y + rotatedY
-			                           );
+			globalVertices.emplace_back(GetVertexGlobal(i));
 		}
+
 		return globalVertices;
+	
 	}
 	
-	const SeraphimEngine::Vector2D& Object2D::GetVertex(std::size_t index) const
-	{ return m_Vertices.at(index); }
+	const SeraphimEngine::Geometery2D::Point& Object2D::GetVertexLocal(std::size_t index) const
+	{
+		if(index < 0 || index >= m_Shape->GetVertexCount())
+		{ throw std::out_of_range("Index out of bounds"); }
+
+		return m_Shape->GetVertex(index);
+	}
+
+	const SeraphimEngine::Geometery2D::Point& Object2D::GetVertexGlobal(std::size_t index) const
+	{
+		const auto& localVertex = GetVertexLocal(index);
+		
+		// Apply rotation and translation to the vertex
+		const float x = localVertex.GetX() - m_RotationOffset.GetX();
+		const float y = localVertex.GetY() - m_RotationOffset.GetY();
+
+		const float rotatedX = x * cos(m_Rotation) - y * sin(m_Rotation);
+		const float rotatedY = x * sin(m_Rotation) + y * cos(m_Rotation);
+
+		static SeraphimEngine::Geometery2D::Point globalVertex;
+		
+		globalVertex.SetX(m_Position.GetX() + m_RotationOffset.GetX() + rotatedX);
+		globalVertex.SetY(m_Position.GetY() + m_RotationOffset.GetY() + rotatedY);
+		
+		return globalVertex;
+	}
 
 	std::vector<SeraphimEngine::Tris> Object2D::CalculateTrisMesh() const
 	{
 		std::vector<SeraphimEngine::Tris> trisMesh;
-		const std::size_t vertexCount = m_Vertices.size();
+		const int vertexCount = m_Shape->GetVertexCount();
 		
 		if (vertexCount < 3)
 		{ throw std::invalid_argument("Object2D requires at least three vertices"); }
@@ -95,25 +122,26 @@ namespace SeraphimEngine
 	void Object2D::IncrementRotationDegrees(float deltaRotation)
 	{ m_Rotation += deltaRotation * (3.14159265358979323846f / 180.0f); }
 
-	const SeraphimEngine::Vector2D& Object2D::GetRotationOffset() const
+	const SeraphimEngine::Geometery2D::Vector& Object2D::GetRotationOffset() const
 	{ return m_RotationOffset; }
 
-	void Object2D::SetRotationOffset(const SeraphimEngine::Vector2D& offset)
+	void Object2D::SetRotationOffset(const SeraphimEngine::Geometery2D::Vector& offset)
 	{ m_RotationOffset = offset; }
 
-	void Object2D::IncrementRotationOffset(const SeraphimEngine::Vector2D& deltaOffset)
+	void Object2D::IncrementRotationOffset(const SeraphimEngine::Geometery2D::Vector& deltaOffset)
 	{ m_RotationOffset += deltaOffset; }
 
 	const SeraphimEngine::Color& Object2D::GetColor() const
 	{ return m_Color; }
 
-	SeraphimEngine::Vector2D Object2D::CalculateVector(float distance) const
-	{
-		return SeraphimEngine::Vector2D{
-										  distance * std::cos(m_Rotation),
-										  distance * std::sin(m_Rotation)
-									   };
-	}
+	bool Object2D::DoCircumcircle() const
+	{ return m_DoCircumcircle; }
+
+	void Object2D::SetDoCircumcircle(bool doCircumcircle)
+	{ m_DoCircumcircle = doCircumcircle; }
+
+	SeraphimEngine::Geometery2D::Vector Object2D::CalculateVector(float magnitude) const
+	{ return SeraphimEngine::Geometery2D::Vector::CalculateVector(m_Rotation, magnitude); }
 
 }
 
