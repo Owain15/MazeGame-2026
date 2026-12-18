@@ -9,6 +9,10 @@
 
 namespace MazeGame
 {
+
+	constexpr float kineticFrictionDeceleration = 10.0f;
+	constexpr float rotationFrictionDeceleration = 0.1f;
+
 	Level_01::Level_01()
 		: m_Player  ({ 50.0f, 550.0f}, 50.0f, 50.0f),
 		  m_Endpoint({250.0f, 350.0f}, 50.0f, 50.0f),
@@ -42,7 +46,7 @@ namespace MazeGame
 
 		// Update player rotation based on left & right inputs
 		float deltaRotation = 0.0f;
-		float rotateUnit = 0.1f; // radians per second
+		float rotateUnit = 0.2f; // radians per second
 		
 		if(m_Inputs.Left && !m_Inputs.Right)
 		{ deltaRotation += - (rotateUnit * deltaTime); }
@@ -52,7 +56,7 @@ namespace MazeGame
 
 
 		// Update player position based on up & downinputs
-		const float moveUnit = 1.0f;  // pixels per second
+		const float moveUnit = 20.0f;  // pixels per second
 		float deltaMove = 0.0f;
 
 		if (m_Inputs.Up && !m_Inputs.Down)
@@ -60,9 +64,11 @@ namespace MazeGame
 		else
 		if (m_Inputs.Down && !m_Inputs.Up)
 		{ deltaMove = - (moveUnit * deltaTime); }
-				
-
-		m_Player.Update(deltaRotation,deltaMove);
+		
+		const auto frictionDeltaVelocity = kineticFrictionDeceleration * deltaTime;
+		const auto frictionDeltaRotation = rotationFrictionDeceleration * deltaTime;
+		
+		m_Player.Update(deltaRotation, deltaMove, frictionDeltaVelocity, frictionDeltaRotation);
 			
 
 		

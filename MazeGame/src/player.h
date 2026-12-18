@@ -44,7 +44,10 @@ namespace MazeGame
 			void SetMaxRotationVelocity(float maxRotationVelocity);
 
 
-			void Update(float deltaRotation, float deltaMove);
+			void Update(float deltaRotation,
+						float deltaMove,
+						float frictionDeltaVelocity,
+						float frictionDeltaRotation);
 
 	};
 }
