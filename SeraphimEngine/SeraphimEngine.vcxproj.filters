@@ -106,6 +106,9 @@
     <Filter Include="core\components\shapes\baseClass">
       <UniqueIdentifier>{29edc8ae-d9c4-4c53-91ab-cc03f1bbc2b7}</UniqueIdentifier>
     </Filter>
+    <Filter Include="core\physics\kinematic body 2D">
+      <UniqueIdentifier>{91c3bdc1-92ba-4e73-a26b-569d58c5588d}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="core\window.cpp">
@@ -176,6 +179,9 @@
     </ClCompile>
     <ClCompile Include="core\shape_baseClass.cpp">
       <Filter>core\components\shapes\baseClass</Filter>
+    </ClCompile>
+    <ClCompile Include="core\kinematic_body_2D.cpp">
+      <Filter>core\physics\kinematic body 2D</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -271,6 +277,9 @@
     </ClInclude>
     <ClInclude Include="core\shape_baseClass.h">
       <Filter>core\components\shapes\baseClass</Filter>
+    </ClInclude>
+    <ClInclude Include="core\kinematic_body_2D.h">
+      <Filter>core\physics\kinematic body 2D</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

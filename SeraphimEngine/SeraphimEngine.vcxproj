@@ -34,6 +34,7 @@
     <ClCompile Include="core\events.cpp" />
     <ClCompile Include="core\events_dispatcher.cpp" />
     <ClCompile Include="core\events_window.cpp" />
+    <ClCompile Include="core\kinematic_body_2D.cpp" />
     <ClCompile Include="core\shape_baseClass.cpp" />
     <ClCompile Include="core\shape_circle.cpp" />
     <ClCompile Include="core\geometery_2d_line.cpp" />
@@ -69,6 +70,7 @@
     <ClInclude Include="core\events_types.h" />
     <ClInclude Include="core\events_window.h" />
     <ClInclude Include="core\geometery.h" />
+    <ClInclude Include="core\kinematic_body_2D.h" />
     <ClInclude Include="core\shape_baseClass.h" />
     <ClInclude Include="core\shape_circle.h" />
     <ClInclude Include="core\geometery_2d_line.h" />
