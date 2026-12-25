@@ -19,9 +19,5 @@ namespace MazeGame
 
 		private:
 
-	
-		private:
-
-			SeraphimEngine::Collider m_Collider;
 	};
 }

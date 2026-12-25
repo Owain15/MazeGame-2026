@@ -2,9 +2,10 @@
 #include "collider.h"
 
 #include <algorithm>
+#include <limits>
 #include <cmath>
 
-namespace SeraphimEngine
+namespace SeraphimEngine::Physics
 {
 
 	bool Collider::Intersects(const SeraphimEngine::Geometery2D::Point& LineA_Point1, const SeraphimEngine::Geometery2D::Point& LineA_Point2,
@@ -52,34 +53,88 @@ namespace SeraphimEngine
 	{ return Intersects(LineA.GetPointA(), LineA.GetPointB(), LineB.GetPointA(), LineB.GetPointB()); }
 
 	bool Collider::Intersects(const std::vector<SeraphimEngine::Geometery2D::Point>& ShapeA, const std::vector<SeraphimEngine::Geometery2D::Point>& ShapeB)
-	{
-		if (ShapeA.size() < 2 || ShapeB.size() < 2)
-		{ return false; }
-
-		for(size_t indexA = 0; indexA < ShapeA.size(); indexA++)
-		{ 
-			const auto lineA_Point1 = (ShapeA[ indexA ]);
-			const auto lineA_Point2 = (ShapeA[(indexA + 1) % ShapeA.size()]);
-
-			for (size_t indexB = 0; indexB < ShapeB.size(); indexB++)
-			{
-				const auto lineB_Point1 = (ShapeB[ indexB ]);
-				const auto lineB_Point2 = (ShapeB[(indexB + 1) % ShapeB.size()]);
-
-				if (Intersects(lineA_Point1, lineA_Point2, lineB_Point1, lineB_Point2))
-				{ return true; }
-			}
-		}
-
-		// no intersect found
-		return false;
-	}
+	{ return Collider::GetCollision(ShapeA, ShapeB).has_value(); }
 
 	bool Collider::Intersects(const SeraphimEngine::Object2D& objectA, const SeraphimEngine::Object2D& objectB)
-	{ return Intersects(objectA.GetVerticesGlobal(), objectB.GetVerticesGlobal()); }
+	{ return Collider::GetCollision(objectA, objectB).has_value(); }
 
 
+	std::optional<CollisionManifold> Collider::GetCollision(const std::vector<SeraphimEngine::Geometery2D::Point>& ShapeA, const std::vector<SeraphimEngine::Geometery2D::Point>& ShapeB)
+	{
+		using Point = SeraphimEngine::Geometery2D::Point;
+		using Vector = SeraphimEngine::Geometery2D::Vector;
+
+		if(ShapeA.size() < 3 || ShapeB.size() < 3)
+		{ return std::nullopt; }
+
+		float  minDepth = std::numeric_limits<float>::max();
+		Vector minNormal{ 0.0f, 0.0f };
+
+		const auto testAxies = [&](const std::vector<Point>& source)
+			{
+				for (size_t i = 0; i < source.size(); i++)
+				{
+					const auto& start = source[i];
+					const auto& end = source[(i + 1) % source.size()];
+					const float edgeX = end.GetX() - start.GetX();
+					const float edgeY = end.GetY() - start.GetY();
+					const float edgeLength = std::hypot(edgeX, edgeY);
+
+					if (edgeLength < 1e-6f)
+					{
+						continue;
+					}
+
+					const float axisX = -edgeY / edgeLength;
+					const float axisY = edgeX / edgeLength;
+
+					const auto project = [axisX, axisY](const std::vector<Point>& shape)
+						{
+							float minium = shape[0].GetX() * axisX + shape[0].GetY() * axisY;
+							float maximum = minium;
+
+							for (const auto& point : shape)
+							{
+								const float projection = point.GetX() * axisX + point.GetY() * axisY;
+								minium = std::min(minium, projection);
+								maximum = std::max(maximum, projection);
+							}
+
+							return std::make_pair(minium, maximum);
+						};
+
+					const auto [minA, maxA] = project(ShapeA);
+					const auto [minB, maxB] = project(ShapeB);
+
+					if (maxA <= minB || maxB <= minA)
+					{
+						return false;
+					}
+
+					// Calculate penetration depth along this axis
+					const float movePosative = maxB - minA;
+					const float moveNegative = maxA - minB;
+					const float depth = std::min(movePosative, moveNegative);
+
+					if (depth < minDepth)
+					{
+						minDepth = depth;
+						minNormal = (movePosative < moveNegative) ? Vector{ axisX,  axisY }
+						: Vector{ -axisX, -axisY };
+					}
+				}
+
+				return true;
+			};
+
+		if(!testAxies(ShapeA) || !testAxies(ShapeB))
+		{ return std::nullopt; }
+
+		return CollisionManifold{ minNormal, minDepth };
+	}
 
 
+	std::optional<CollisionManifold> Collider::GetCollision(const SeraphimEngine::Object2D& objectA, const SeraphimEngine::Object2D& objectB)
+	{ return GetCollision(objectA.GetVerticesGlobal(), objectB.GetVerticesGlobal()); }
 }
 

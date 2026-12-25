@@ -24,8 +24,5 @@ namespace MazeGame
 
 		static std::unique_ptr<SeraphimEngine::Shape::Square> InitShape(SeraphimEngine::Geometery2D::Point pointA, SeraphimEngine::Geometery2D::Point pointB, float thickness);
 		
-	private:
-
-		SeraphimEngine::Collider m_Collider;
 	};
 }

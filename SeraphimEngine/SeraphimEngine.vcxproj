@@ -31,6 +31,7 @@
       <ObjectFileName>$(IntDir)core_application.obj</ObjectFileName>
     </ClCompile>
     <ClCompile Include="core\collider.cpp" />
+    <ClCompile Include="core\collider_vec.cpp" />
     <ClCompile Include="core\events.cpp" />
     <ClCompile Include="core\events_dispatcher.cpp" />
     <ClCompile Include="core\events_window.cpp" />
@@ -63,6 +64,7 @@
   <ItemGroup>
     <ClInclude Include="core\application.h" />
     <ClInclude Include="core\collider.h" />
+    <ClInclude Include="core\collider_vec.h" />
     <ClInclude Include="core\events.h" />
     <ClInclude Include="core\events_dispatcher.h" />
     <ClInclude Include="core\events_input.h" />

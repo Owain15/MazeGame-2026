@@ -109,6 +109,9 @@
     <Filter Include="core\physics\kinematic body 2D">
       <UniqueIdentifier>{91c3bdc1-92ba-4e73-a26b-569d58c5588d}</UniqueIdentifier>
     </Filter>
+    <Filter Include="core\physics\collider_vec">
+      <UniqueIdentifier>{f01f45f2-9f4c-49e4-8459-8437e7280c5c}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="core\window.cpp">
@@ -182,6 +185,9 @@
     </ClCompile>
     <ClCompile Include="core\kinematic_body_2D.cpp">
       <Filter>core\physics\kinematic body 2D</Filter>
+    </ClCompile>
+    <ClCompile Include="core\collider_vec.cpp">
+      <Filter>core\physics\collider_vec</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -280,6 +286,9 @@
     </ClInclude>
     <ClInclude Include="core\kinematic_body_2D.h">
       <Filter>core\physics\kinematic body 2D</Filter>
+    </ClInclude>
+    <ClInclude Include="core\collider_vec.h">
+      <Filter>core\physics\collider_vec</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

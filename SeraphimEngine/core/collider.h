@@ -1,14 +1,21 @@
 
 #pragma once
 
-#include "renderer_structs.h" // Rect & Color
 #include "object2D.h"
 #include "geometery.h"
 
-#include <vector>
+#include <optional>
 
-namespace SeraphimEngine
+
+namespace SeraphimEngine::Physics
 {
+
+	struct CollisionManifold
+	{
+		SeraphimEngine::Geometery2D::Vector Normal;
+		float PenetrationDepth;
+	};
+
 	class Collider
 	{
 		public:
@@ -23,10 +30,15 @@ namespace SeraphimEngine
 			static bool Intersects(const SeraphimEngine::Object2D& objectA, const SeraphimEngine::Object2D& objectB);
 
 
+			static std::optional<CollisionManifold> GetCollision(const std::vector<SeraphimEngine::Geometery2D::Point>& ShapeA, const std::vector<SeraphimEngine::Geometery2D::Point>& ShapeB);
+
+			static std::optional<CollisionManifold> GetCollision(const SeraphimEngine::Object2D& objectA, const SeraphimEngine::Object2D& objectB);
+
 
 		private:
 
 
 	};
+
 }
 

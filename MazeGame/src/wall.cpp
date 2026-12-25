@@ -11,8 +11,7 @@ namespace MazeGame
 	Wall::Wall(SeraphimEngine::Geometery2D::Point pointA, SeraphimEngine::Geometery2D::Point pointB, float thickness, SeraphimEngine::Color color)
 		: Object2D({((pointA.GetX() + pointB.GetX()) * 0.5f),((pointA.GetY() + pointB.GetY()) * 0.5f)},
 			       InitShape(pointA, pointB, thickness), 
-			       color),
-		m_Collider()
+			       color)
 	{
 		SetRotationRadians(std::atan2(pointB.GetY() - pointA.GetY(),pointB.GetX() - pointA.GetX()));
 	}

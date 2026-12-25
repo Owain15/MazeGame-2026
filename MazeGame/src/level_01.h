@@ -1,6 +1,7 @@
 
 #pragma once
 
+#include "core/collider_vec.h"
 #include "core/layer.h"
 #include "componentes.h"
 
@@ -26,8 +27,7 @@ namespace MazeGame
 
             std::vector<MazeGame::Wall> BuildMaze();
 
-            bool CanMoveTo(const SeraphimEngine::Object2D& object) const;
-
+ 
         private:
 
             MazeGame::Player m_Player;
@@ -35,6 +35,8 @@ namespace MazeGame
 			MazeGame::Endpoint m_Endpoint;
 
             std::vector<MazeGame::Wall> m_Maze;
+
+			SeraphimEngine::Physics::ColliderVec m_ColliderVec;
 
             struct Inputs
             {

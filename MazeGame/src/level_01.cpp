@@ -17,7 +17,13 @@ namespace MazeGame
 		: m_Player  ({ 50.0f, 550.0f}, 50.0f, 50.0f),
 		  m_Endpoint({250.0f, 350.0f}, 50.0f, 50.0f),
 		  m_Maze(BuildMaze())
-	    {}
+	{
+		// Add all objects to the collider vector for collision detection
+		m_ColliderVec.Add(m_Player);
+		for(auto& wall : m_Maze)
+		{ m_ColliderVec.Add(wall); }
+		//m_ColliderVec.Add(m_Endpoint);
+	}
 
 	Level_01::~Level_01()
 	{}
@@ -70,14 +76,9 @@ namespace MazeGame
 		
 		m_Player.Update(deltaRotation, deltaMove, frictionDeltaVelocity, frictionDeltaRotation);
 			
+		m_Player.SetPosition(m_ColliderVec.ResolvePosition(m_Player));
 
-		
-		//// Check if playerMove is valid, if so update player position
-		//if(Level_01::CanMoveTo(playerMove))
-		//{ 
-		//	m_Player.SetPosition(playerMove.GetPosition());
-		//	m_Player.SetRotationRadians(playerMove.GetRotationRadians());
-		//}
+
 
 	}
 
@@ -201,22 +202,6 @@ namespace MazeGame
 		return maze;
 	}
 
-	bool Level_01::CanMoveTo(const SeraphimEngine::Object2D& object) const
-	{
-		
-		for (const auto& wall : m_Maze)
-		{
-			if (SeraphimEngine::Collider::Intersects(object, wall))
-			{
-				// collition detected, move is invalid
-				return false;
-			}
-				
-		}
 
-		// all walls tested move is valid 
-		return true;
-
-	}
 }
 

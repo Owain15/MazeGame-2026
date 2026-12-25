@@ -16,8 +16,6 @@ namespace MazeGame
 		private:
 		// Propertie
 
-			SeraphimEngine::Collider m_Collider;
-
 
 		public:
 		// Functions	
